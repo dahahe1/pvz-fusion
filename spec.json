@@ -1,0 +1,16 @@
+{
+  "repo": "dahahe1/pvz-fusion",
+  "tagPrefix": "s",
+  "sources": [ { "github": "AlexBoops/PVZF-Port", "ref": "f56f096ae22dfa20148dfe23fc8360d1a3ee46b3",
+                 "exclude": ["^index[.]html$", "^single-pvzf[.]html$", "^coi-serviceworker[.]js$", "^_headers$"] } ],
+  "add": { "index.html": "index.html" },
+  "patch": {
+    "index.html": [
+      ["const JSDELIVR_BASE = \"https://cdn.jsdelivr.net/gh/AlexBoops/PVZF-Port@main/\";", "const JSDELIVR_BASE = new URL(\"./\", document.baseURI).href;"],
+      ["const RAW_BASE = \"https://raw.githubusercontent.com/AlexBoops/PVZF-Port/main/\";", "const RAW_BASE = JSDELIVR_BASE;"],
+      ["          \"https://cdn.jsdelivr.net/gh/AlexBoops/PVZF-Port@main/\",\n          \"https://raw.githubusercontent.com/AlexBoops/PVZF-Port/main/\"\n", "          new URL(\"./\", document.baseURI).href\n"]
+    ]
+  },
+  "pages": ["index.html"],
+  "home": ["^game[.]js$"]
+}
